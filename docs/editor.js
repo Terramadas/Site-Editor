@@ -1322,7 +1322,7 @@ async function save() {
     await B.savePage(page, html);
     setDirty(false);
     let dateNote = '';
-    try { const d = typeof syncProjectDate === 'function' ? await syncProjectDate() : ''; if (d) dateNote = ' The project card on the overview now shows ' + d + '.'; } catch (e) { dateNote = ' (The date on the project card could not be updated: ' + e.message + ')'; }
+    try { const d = typeof syncProjectDate === 'function' ? await syncProjectDate(html) : ''; if (d) dateNote = ' The project card on the overview was updated (' + d + ').'; } catch (e) { dateNote = ' (The date on the project card could not be updated: ' + e.message + ')'; }
     if (P.theme && loadedShared) {
       const now = sharedRegions(html), changed = new Map([...now].filter(([k, v]) => loadedShared.get(k) !== v));
       loadedShared = now;
@@ -1558,13 +1558,28 @@ $('#btnPreview').onclick = async () => {
     if (r === 'save' && !(await save())) return;
   }
   if (!blobMode) { window.open('site/' + encodeURIComponent(page), '_blank'); return; }
-  // opened from disk: a one-off copy with in-browser addresses (links to other pages don't work there)
+  // opened from disk: a one-off copy with in-browser addresses
   // (written into a blank tab of the editor itself: a page opened from disk may only use its own in-browser addresses)
   const w = window.open('', '_blank');
   if (!w) { status('The browser blocked the preview window. Allow pop-ups for the editor.', true); return; }
-  const html = await blobifyPage(await B.readText(page));
-  w.document.open(); w.document.write(html); w.document.close();
+  await showPreview(w, page);
 };
+// Shows a saved page in the preview tab. Links to other pages of the site are followed here too
+// (a relative link such as index.html would otherwise open the editor itself, because the tab belongs to it).
+async function showPreview(w, name) {
+  const html = await blobifyPage(await B.readText(name));
+  w.document.open(); w.document.write(html); w.document.close();
+  w.document.addEventListener('click', async e => {
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href[0] === '#' || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return;   // same page, mailto:, https://…: as normal
+    e.preventDefault();
+    const file = decodeURIComponent(href.split('#')[0].split('?')[0]).replace(/^\.\//, '');
+    try { await B.readText(file); } catch (err) { w.alert('The preview cannot open ' + file + ' (not a page of this site).'); return; }
+    await showPreview(w, file);
+  });
+}
 $('#vDesk').onclick = () => { wrap.classList.remove('mobile'); $('#vDesk').classList.add('on'); $('#vMob').classList.remove('on'); };
 $('#vMob').onclick = () => { wrap.classList.add('mobile'); $('#vMob').classList.add('on'); $('#vDesk').classList.remove('on'); };
 window.addEventListener('beforeunload', e => { if (dirty || (isLoaded() && Local.store().notDownloaded())) { e.preventDefault(); e.returnValue = ''; } });

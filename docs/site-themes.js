@@ -139,7 +139,7 @@ INSPECTORS.project = (el, root) => {
     field('GitHub address', `<input type="url" data-k="gh" placeholder="https://github.com/you/project${ghButtons ? ' (empty: no button)' : ''}" value="${esc(gh ? gh.getAttribute('href') : el.getAttribute('data-se-github') || '')}">`) +
     (ghButtons ? '' : '<p class="hint">This template has no buttons on its cards: the GitHub link shows on the project page (and on the cards of templates that have buttons).</p>') +
     '<p class="hint">Click the short text on the card to change it.</p>' +
-    (/data-se-type="post"/.test((CFG.project && CFG.project.page) || '') ? '<p class="hint">The date follows the newest blog post on the project page: it is updated when you save that page.</p>' : '') +
+    (/data-se-type="post"/.test((CFG.project && CFG.project.page) || '') ? '<p class="hint">The date follows the newest blog post, and the picture follows the main picture on the project page: both are updated when you save that page.</p>' : '') +
     `<div class="actions"><button data-k="open" ${pagesList.some(p => p.file === pageHref) ? '' : 'disabled'}>Open the project page</button></div>`;
   const q = k => root.querySelector(`[data-k=${k}]`);
   if (img) { q('edit').onclick = () => openImageEditor({ kind: 'img', img }); q('rep').onclick = () => replaceImage(img); }
@@ -243,29 +243,44 @@ function newPost() {
 }
 $('#palPost').onclick = newPost;
 
-// Called by save(): the card of this project page gets the date of its newest post.
-// Returns the date text when the card changed, else ''.
-async function syncProjectDate() {
+// Called by save(): the card of this project page on the overview follows the page:
+// the date of its newest post, and the project's picture (the main picture under the title).
+// Returns a short description of what changed on the card ('' when nothing did).
+async function syncProjectDate(html) {
   if (!doc || !P.theme || !CFG || !CFG.project || !CFG.project.listPage) return '';
   const listPage = CFG.project.listPage;
   if (page === listPage) return '';
   const dates = [...doc.querySelectorAll('[data-se-type="post"] .date')]
     .map(e => ({ t: e.textContent.trim(), ms: Date.parse(e.textContent.trim()) })).filter(d => d.t && !isNaN(d.ms));
-  if (!dates.length) return '';
-  const newest = dates.reduce((a, b) => (b.ms > a.ms ? b : a));
+  const newest = dates.length ? dates.reduce((a, b) => (b.ms > a.ms ? b : a)) : null;
+  let pic = null;
+  if (html) {
+    const d = new DOMParser().parseFromString(html, 'text/html');
+    const im = d.querySelector('[data-se-role~="project"] .image.main img, [data-se-role~="project"] img');
+    if (im && im.getAttribute('src')) pic = { src: im.getAttribute('src') };
+  }
+  if (!newest && !pic) return '';
   const src = await B.readText(listPage);
-  let changed = false;
+  const what = [];
   const out = src.replace(/<article\b[^>]*\bdata-se-type="project"[^>]*>[\s\S]*?<\/article>/g, card => {
     if (!card.includes('href="' + page + '"')) return card;
-    const c = card
-      .replace(/(\bdata-se-date=")[^"]*(")/, (m, a, b) => a + esc(newest.t) + b)
-      .replace(/(<(?:span|p|div)\b[^>]*\bclass="[^"]*\bdate\b[^"]*"[^>]*>)[^<]*(<\/)/, (m, a, b) => a + esc(newest.t) + b);
-    if (c !== card) changed = true;
+    let c = card;
+    if (newest) {
+      const c2 = c.replace(/(\bdata-se-date=")[^"]*(")/, (m, a, b) => a + esc(newest.t) + b)
+        .replace(/(<(?:span|p|div)\b[^>]*\bclass="[^"]*\bdate\b[^"]*"[^>]*>)[^<]*(<\/)/, (m, a, b) => a + esc(newest.t) + b);
+      if (c2 !== c) what.push('date ' + newest.t);
+      c = c2;
+    }
+    if (pic) {
+      const c2 = c.replace(/(<img\b[^>]*?\bsrc=")[^"]*(")/, (m, a, b) => a + esc(pic.src) + b);
+      if (c2 !== c) what.push('picture');
+      c = c2;
+    }
     return c;
   });
-  if (!changed) return '';
+  if (!what.length) return '';
   await B.savePage(listPage, out);
-  return newest.t;
+  return what.join(' and ');
 }
 
 /* ---------------- site settings: name, social links, copyright, background ---------------- */
@@ -277,6 +292,9 @@ const SOCIAL = [
   ['facebook', 'Facebook', 'brands fa-facebook-f', 'https://facebook.com/you'],
   ['linkedin', 'LinkedIn', 'brands fa-linkedin-in', 'https://linkedin.com/in/you'],
   ['twitter', 'X / Twitter', 'brands fa-twitter', 'https://x.com/you'],
+  ['whatsapp', 'WhatsApp', 'brands fa-whatsapp', 'https://wa.me/351912345678'],
+  ['telegram', 'Telegram', 'brands fa-telegram-plane', 'https://t.me/yourname'],
+  ['signal', 'Signal', 'brands fa-signal-messenger', 'https://signal.me/#p/+351912345678'],
   ['email', 'Email', 'solid fa-envelope', 'you@example.com'],
 ];
 

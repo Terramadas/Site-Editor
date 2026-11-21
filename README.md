@@ -72,7 +72,7 @@ A template site works like any other site in the editor, plus:
   Click a card to change its picture, date, title, page or GitHub button.
 * **＋ New blog post** (Phantom sites, on a project page): a project page is a blog. The button adds a post
   (title, date, text) on top, newest first. When you save the project page, the card on the overview shows
-  the date of its newest post (dates are read as written, for example "November 21, 2026").
+  the date of its newest post (dates are read as written, for example "November 21, 2026") and its main picture.
 * **Site settings**: the site name, social links (icons in the menu bar), the copyright line,
   the wording of the template credit, and the background picture. Applied to every page.
 * The header, footer and copyright line are the same on every page: change the footer on one
@@ -126,6 +126,8 @@ Python's standard library. See the notes at the top of each file.
 The version shows next to "Site editor" (top bar and start screen). It lives in `docs/version.js`
 and is bumped with every change to the editor; add a line here too.
 
+* **1.8** (21 Nov 2026): Phantom sites: saving a project page also puts its main picture (the one under the title) on the project's card on the overview.
+* **1.7** (21 Nov 2026): Site settings: WhatsApp, Telegram and Signal links with their icons. Preview (opened from disk): links to other pages of the site are followed in the preview instead of opening the editor.
 * **1.6** (21 Nov 2026): template sites (Phantom): a project page is a blog. **＋ New blog post** adds a post on top of a project page, and saving the page puts the newest post's date on the project's card. Project tiles show picture, date and title.
 * **1.5** (21 Nov 2026): Columns > **Equal height boxes** (Weebly sites): coloured boxes in a row of columns end on the same line, and the spacers under them are made equal.
 * **1.4** (21 Nov 2026): version number shown in the editor.
