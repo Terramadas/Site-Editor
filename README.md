@@ -127,6 +127,7 @@ The version shows next to "Site editor" (top bar and start screen). It lives in 
 and is bumped with every change to the editor; add a line here too.
 
 * **1.8** (21 Nov 2026): Phantom sites: saving a project page also puts its main picture (the one under the title) on the project's card on the overview.
+* **1.9** (21 Nov 2026): the WhatsApp and Signal placeholders in Site settings no longer show a phone number (use a username link instead).
 * **1.7** (21 Nov 2026): Site settings: WhatsApp, Telegram and Signal links with their icons. Preview (opened from disk): links to other pages of the site are followed in the preview instead of opening the editor.
 * **1.6** (21 Nov 2026): template sites (Phantom): a project page is a blog. **＋ New blog post** adds a post on top of a project page, and saving the page puts the newest post's date on the project's card. Project tiles show picture, date and title.
 * **1.5** (21 Nov 2026): Columns > **Equal height boxes** (Weebly sites): coloured boxes in a row of columns end on the same line, and the spacers under them are made equal.

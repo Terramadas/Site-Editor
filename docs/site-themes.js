@@ -292,9 +292,9 @@ const SOCIAL = [
   ['facebook', 'Facebook', 'brands fa-facebook-f', 'https://facebook.com/you'],
   ['linkedin', 'LinkedIn', 'brands fa-linkedin-in', 'https://linkedin.com/in/you'],
   ['twitter', 'X / Twitter', 'brands fa-twitter', 'https://x.com/you'],
-  ['whatsapp', 'WhatsApp', 'brands fa-whatsapp', 'https://wa.me/351912345678'],
+  ['whatsapp', 'WhatsApp', 'brands fa-whatsapp', 'https://wa.me/your-whatsapp-link'],
   ['telegram', 'Telegram', 'brands fa-telegram-plane', 'https://t.me/yourname'],
-  ['signal', 'Signal', 'brands fa-signal-messenger', 'https://signal.me/#p/+351912345678'],
+  ['signal', 'Signal', 'brands fa-signal-messenger', 'https://signal.me/#eu/your-username-link'],
   ['email', 'Email', 'solid fa-envelope', 'you@example.com'],
 ];
 
