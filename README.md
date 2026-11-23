@@ -126,6 +126,7 @@ Python's standard library. See the notes at the top of each file.
 The version shows next to "Site editor" (top bar and start screen). It lives in `docs/version.js`
 and is bumped with every change to the editor; add a line here too.
 
+* **1.10** (21 Nov 2026): Download no longer fails with "The object can not be found here" after the files on disk changed (for example after putting a downloaded zip into the folder): the editor reads the site from its saved copy, keeps saved changes as plain bytes, and names any file it cannot read.
 * **1.8** (21 Nov 2026): Phantom sites: saving a project page also puts its main picture (the one under the title) on the project's card on the overview.
 * **1.9** (21 Nov 2026): the WhatsApp and Signal placeholders in Site settings no longer show a phone number (use a username link instead).
 * **1.7** (21 Nov 2026): Site settings: WhatsApp, Telegram and Signal links with their icons. Preview (opened from disk): links to other pages of the site are followed in the preview instead of opening the editor.

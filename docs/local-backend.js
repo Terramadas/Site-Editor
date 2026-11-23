@@ -121,14 +121,31 @@ const Local = (() => {
     let persistTimer = null;
     const persist = () => {
       clearTimeout(persistTimer);
-      persistTimer = setTimeout(() => saveSession(key, {
-        changed: Object.fromEntries(AREAS.map(a => [a, [...changed[a].entries()]])),
-        deleted: Object.fromEntries(AREAS.map(a => [a, [...deleted[a]]])),
-      }).catch(() => {}), 600);
+      persistTimer = setTimeout(async () => {
+        // plain bytes, not Blobs: a Blob stored in IndexedDB can "go missing" in Safari-based browsers
+        const pack = async m => (await Promise.all([...m.entries()].map(async ([p, b]) => {
+          try { return [p, await b.arrayBuffer(), b.type || '']; } catch (e) { return null; }
+        }))).filter(Boolean);
+        try {
+          const ch = {};
+          for (const a of AREAS) ch[a] = await pack(changed[a]);
+          await saveSession(key, { changed: ch, deleted: Object.fromEntries(AREAS.map(a => [a, [...deleted[a]]])) });
+        } catch (e) { /* ignore */ }
+      }, 600);
     };
     const toBlob = d => d instanceof Blob ? d : new Blob([d]);
-    // a file that cannot be read says which one it was (the browser's own message does not)
-    const nameOnFail = (p, path) => Promise.resolve(p).catch(e => { throw new Error('Cannot read “' + path + '” (' + ((e && (e.message || e.name)) || 'unknown error') + ')'); });
+    // read (a first byte of) every file before zipping, so a file that cannot be read is named
+    // (the browser's own message does not say which one, and only appears halfway through making the zip)
+    const dataFor = async (area, path) => {
+      try {
+        const d = changed[area].has(path) ? changed[area].get(path) : await sources[area].get(path).get();
+        if (d instanceof Blob) await d.slice(0, 1).arrayBuffer();
+        return d;
+      } catch (e) {
+        throw new Error('Cannot read “' + (area === 'site' ? '' : AREA_DIRS[area] + '/') + path + '” (' + ((e && (e.message || e.name)) || 'unknown error') +
+          '). Load the site again (drag the folder onto the start screen) and choose “Continue with my changes”.');
+      }
+    };
     const self = {
       kind: 'memory', label, key,
       backupsLocation: '',
@@ -169,7 +186,7 @@ const Local = (() => {
       restore(session) {
         const ch = Array.isArray(session.changed) ? { site: session.changed } : session.changed;
         const de = Array.isArray(session.deleted) ? { site: session.deleted } : session.deleted;
-        AREAS.forEach(a => { (ch[a] || []).forEach(([p, b]) => changed[a].set(p, b)); (de[a] || []).forEach(p => deleted[a].add(p)); });
+        AREAS.forEach(a => { (ch[a] || []).forEach(([p, b, type]) => changed[a].set(p, b instanceof Blob ? b : new Blob([b], { type: type || '' }))); (de[a] || []).forEach(p => deleted[a].add(p)); });
         sinceDownload = true;
       },
       forgetSession: () => dropSession(key),
@@ -179,11 +196,11 @@ const Local = (() => {
         const leaveOut = (opts && opts.leaveOut) || new Set();
         for (const { path } of await self.listFiles('site')) {
           if (leaveOut.has(path)) continue;
-          const data = changed.site.has(path) ? changed.site.get(path) : nameOnFail(sources.site.get(path).get(), path);
+          const data = await dataFor('site', path);
           docs.file(path, data, { compression: /\.(html?|css|js|json|svg|txt|xml)$/i.test(path) ? 'DEFLATE' : 'STORE' });
         }
         for (const { path } of await self.listFiles('originals')) {
-          const data = changed.originals.has(path) ? changed.originals.get(path) : nameOnFail(sources.originals.get(path).get(), path);
+          const data = await dataFor('originals', path);
           orig.file(path, data, { compression: /\.json$/i.test(path) ? 'DEFLATE' : 'STORE' });
         }
         const blob = await z.generateAsync({ type: 'blob', streamFiles: true }, m => onProgress && onProgress(m.percent));
@@ -194,8 +211,8 @@ const Local = (() => {
         // only the files changed since the site was loaded, laid out like the whole-site zip (docs/…, image-originals/…)
         const z = new JSZip(), put = [], gone = [];
         const comp = p => ({ compression: /\.(html?|css|js|json|svg|txt|xml)$/i.test(p) ? 'DEFLATE' : 'STORE' });
-        for (const [p, d] of changed.site) { z.file('docs/' + p, d, comp(p)); put.push('docs/' + p); }
-        for (const [p, d] of changed.originals) { z.file(AREA_DIRS.originals + '/' + p, d, comp(p)); put.push(AREA_DIRS.originals + '/' + p); }
+        for (const p of [...changed.site.keys()]) { z.file('docs/' + p, await dataFor('site', p), comp(p)); put.push('docs/' + p); }
+        for (const p of [...changed.originals.keys()]) { z.file(AREA_DIRS.originals + '/' + p, await dataFor('originals', p), comp(p)); put.push(AREA_DIRS.originals + '/' + p); }
         deleted.site.forEach(p => gone.push('docs/' + p));
         deleted.originals.forEach(p => gone.push(AREA_DIRS.originals + '/' + p));
         z.file('READ ME - changes.txt',
@@ -459,11 +476,21 @@ const Local = (() => {
         paths[area] = [];
         for (const [path, src] of sources[area] || []) {
           const data = await src.get();
-          await idb('libfiles-w', st => st.put(data instanceof Blob ? data : new Blob([data]), area + '|' + path));
+          const buf = data instanceof Blob ? await data.arrayBuffer() : data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+          await idb('libfiles-w', st => st.put(buf, area + '|' + path));
           paths[area].push([path, src.size || 0]); count++;
         }
       }
       await idb('lib-w', st => st.put({ label, time: Date.now(), count, paths }, 'meta'));   // last: a half-saved copy is never offered
+      // from now on read the files from the saved copy: the files on your disk can change (for example when you put a
+      // downloaded zip into the folder), and the browser then refuses to read the old ones
+      for (const area of LIB_AREAS) for (const [path, src] of sources[area] || []) {
+        const fromDisk = src.get;
+        src.get = async () => {
+          try { const b = await idb('libfiles', st => st.get(area + '|' + path)); if (b) return b instanceof Blob ? b : new Blob([b]); } catch (e) { /* fall back */ }
+          return fromDisk();
+        };
+      }
     };
     libBusy = run().catch(async () => { await idb('lib-w', st => st.clear()).catch(() => {}); await idb('libfiles-w', st => st.clear()).catch(() => {}); });
     return libBusy;
@@ -477,7 +504,7 @@ const Local = (() => {
     for (const area of LIB_AREAS) {
       sources[area] = new Map();
       for (const [path, size] of meta.paths[area] || [])
-        sources[area].set(path, { path, size, get: () => idb('libfiles', st => st.get(area + '|' + path)).then(b => { if (!b) throw new Error('not found'); return b; }) });
+        sources[area].set(path, { path, size, get: () => idb('libfiles', st => st.get(area + '|' + path)).then(b => { if (!b) throw new Error('not found'); return b instanceof Blob ? b : new Blob([b]); }) });
     }
     store = memoryStore(meta.label, sources);
     return store;
