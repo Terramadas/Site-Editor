@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<!--
+	{{SITE_NAME}}
+	Template: TXT by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>{{TITLE}}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="{{DESCRIPTION}}" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/site.css" />
+	</head>
+	<body class="is-preload">
+		<div id="page-wrapper">
+
+			<header id="header">
+<!-- se:shared header -->
+				<div class="logo container">
+					<div>
+						<h1><a href="index.html" id="logo">{{SITE_NAME}}</a></h1>
+					</div>
+				</div>
+<!-- /se:shared header -->
+			</header>
+
+			<nav id="nav">
+				<ul data-se="menu">
+{{MENU}}
+				</ul>
+			</nav>
+
+{{INTRO}}
+			<section id="main">
+				<div class="container">
+					<div class="row gtr-200">
+						<div class="col-12" data-se="sections">
+{{MAIN}}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<footer id="footer">
+				<div class="container">
+					<div class="row gtr-200">
+						<div class="col-12">
+<!-- se:shared footer -->
+							<section data-se="blocks" data-se-role="footer-about">
+								<h2 class="major"><span>About this site</span></h2>
+								<p>A few words about this website and who is behind it. Click here to change them.</p>
+							</section>
+<!-- /se:shared footer -->
+						</div>
+						<div class="col-12">
+							<section>
+								<h2 class="major"><span>Get in touch</span></h2>
+<!-- se:shared social -->
+								<ul class="contact" data-se-role="social">
+									<li><a class="icon brands fa-github" href="https://github.com/"><span class="label">GitHub</span></a></li>
+								</ul>
+<!-- /se:shared social -->
+							</section>
+						</div>
+					</div>
+
+<!-- se:shared copyright -->
+					<div id="copyright">
+						<ul class="menu">
+							<li>&copy; {{COPYRIGHT}}.</li><li>Template by <a href="https://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</div>
+<!-- /se:shared copyright -->
+				</div>
+			</footer>
+
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.dropotron.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

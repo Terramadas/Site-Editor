@@ -1,0 +1,9 @@
+/* Your own additions to the template's style. */
+
+/* the menu bar this editor adds on top (the original template has no menu) */
+#menubar { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 0.6rem 1.5rem; background: rgba(18, 18, 18, 0.85); font-family: "Raleway", sans-serif; font-weight: 600; }
+#menubar .site-name { color: #fff; text-decoration: none; border: 0; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; }
+#menubar ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+#menubar ul li { margin: 0 0 0 1.5rem; padding: 0; }
+#menubar ul li a { color: rgba(255, 255, 255, 0.7); text-decoration: none; border: 0; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+#menubar ul li a:hover, #menubar ul li.active a { color: #43d9b8; }

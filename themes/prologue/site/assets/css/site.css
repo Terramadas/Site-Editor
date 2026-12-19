@@ -1,0 +1,5 @@
+/* Your own additions to the template's style. */
+
+/* the menu in this editor has plain text links; give them the template's look */
+#nav ul li a { font-size: 0.8em; text-align: right; }
+#nav ul li.active a { background: rgba(0, 0, 0, 0.15); box-shadow: inset 0 0 0.25em 0 rgba(0, 0, 0, 0.125); color: #fff; }

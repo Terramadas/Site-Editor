@@ -29,7 +29,8 @@ def fill(tpl, values):
 
 def page(theme_dir, meta, name, spec, card, project_main):
     t = lambda f: (theme_dir / 'templates' / f).read_text(encoding='utf-8')
-    menu = '\n'.join('\t\t\t\t\t<li%s><a href="%s">%s</a></li>' % (' class="active"' if f == name else '', f, s['menuTitle'])
+    act = meta['config'].get('menu', {}).get('activeClass', 'active')
+    menu = '\n'.join('\t\t\t\t\t<li%s><a href="%s">%s</a></li>' % (' class="%s"' % act if f == name else '', f, s['menuTitle'])
                      for f, s in meta['pages'].items() if s.get('menuTitle'))
     if spec.get('project'):
         main = fill(project_main, meta['sampleProject'])
@@ -46,20 +47,26 @@ def page(theme_dir, meta, name, spec, card, project_main):
 def build(theme_dir):
     meta = json.loads((theme_dir / 'theme.json').read_text(encoding='utf-8'))
     t = lambda f: (theme_dir / 'templates' / f).read_text(encoding='utf-8')
-    card_tpl, project_main = t('project-card.html'), t('project-main.html')
+    has = lambda f: (theme_dir / 'templates' / f).exists()
+    # simple page templates have no project cards and no project pages
+    card_tpl = t('project-card.html') if has('project-card.html') else None
+    project_main = t('project-main.html') if has('project-main.html') else None
     files = {}
     for f in sorted((theme_dir / 'site').rglob('*')):
         if f.is_file() and not f.name.startswith(('.', '._')):
             files[f.relative_to(theme_dir / 'site').as_posix()] = f.read_bytes()
-    card = fill(card_tpl, meta['sampleProject'])
+    card = fill(card_tpl, meta['sampleProject']) if card_tpl else ''
     for name, spec in meta['pages'].items():
         files[name] = page(theme_dir, meta, name, spec, card, project_main).encode('utf-8')
     cfg = dict(meta['config'])
     cfg['theme'] = {k: meta[k] for k in ('id', 'name', 'by', 'url', 'licence', 'licenceUrl')}
     cfg['newPage'] = dict(cfg.get('newPage', {}), main=t('page-main.html'))
-    cfg['project'] = dict(cfg.get('project', {}), card=card_tpl, page=project_main)
-    if (theme_dir / 'templates' / 'project-post.html').exists():
-        cfg['project']['post'] = t('project-post.html')
+    if card_tpl:
+        cfg['project'] = dict(cfg.get('project', {}), card=card_tpl, page=project_main)
+        if has('project-post.html'):
+            cfg['project']['post'] = t('project-post.html')
+    else:
+        cfg.pop('project', None)
     files['assets/site-editor.json'] = json.dumps(cfg, indent=1, ensure_ascii=False).encode('utf-8')
     if (theme_dir / 'LICENSE.txt').exists():
         files['assets/LICENSE-template.txt'] = (theme_dir / 'LICENSE.txt').read_bytes()

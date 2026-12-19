@@ -1,0 +1,84 @@
+{
+  "id": "minimaxing",
+  "name": "Minimaxing",
+  "by": "HTML5 UP",
+  "url": "https://html5up.net/minimaxing",
+  "licence": "Creative Commons Attribution 3.0 (CC BY 3.0)",
+  "licenceUrl": "https://html5up.net/license",
+  "description": "Calm blue and green: a rounded header bar with your name, a picture banner, plain text on white and a green footer. Simple pages with a menu on top.",
+  "order": 7,
+  "pages": {
+    "index.html": {
+      "title": "{{SITE_NAME}}",
+      "description": "{{TAGLINE}}",
+      "main": "home-main.html",
+      "menuTitle": "Home",
+      "intro": true
+    },
+    "about.html": {
+      "title": "About | {{SITE_NAME}}",
+      "description": "About {{SITE_NAME}}",
+      "main": "about-main.html",
+      "menuTitle": "About"
+    }
+  },
+  "config": {
+    "menu": {
+      "activeClass": "current-page-item"
+    },
+    "credit": {
+      "url": "https://html5up.net",
+      "name": "HTML5 UP"
+    },
+    "site": {
+      "name": "{{SITE_NAME}}",
+      "copyright": "{{COPYRIGHT}}",
+      "credit": "Template by",
+      "background": "",
+      "social": {
+        "github": "https://github.com/"
+      }
+    },
+    "columns": {
+      "class": "col-{n} col-12-medium",
+      "stack": "col-12-medium"
+    },
+    "starters": {
+      "home": "index.html",
+      "page": "about.html"
+    },
+    "areas": {
+      "menu": "#nav",
+      "site": "#header, #footer-wrapper",
+      "noDrop": "#nav, #header, #footer-wrapper"
+    },
+    "view": {
+      "inject": [
+        {
+          "into": "head",
+          "html": "<style>@media screen and (min-width: 737px) and (max-width: 980px) { #header { display: block !important; } #page-wrapper { padding-top: 0 !important; } }</style>"
+        }
+      ]
+    },
+    "shared": {
+      "header": "\n\t\t\t\t\t\t\t\t<h1><a href=\"index.html\" id=\"logo\">{{name}}</a></h1>\n",
+      "social": "\n\t\t\t\t\t\t\t\t<ul class=\"link-list\" data-se-role=\"social\">\n{{items}}\t\t\t\t\t\t\t\t</ul>\n",
+      "socialItem": "\t\t\t\t\t\t\t\t\t<li><a href=\"{{url}}\">{{label}}</a></li>\n",
+      "copyright": "\n\t\t\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t\t\t&copy; {{copyright}}. | {{credit}} <a href=\"https://html5up.net\">HTML5 UP</a>\n\t\t\t\t\t\t\t</div>\n"
+    },
+    "elements": {
+      "title": "<h2>New title</h2>",
+      "text": "<p>Write your text here.</p>",
+      "image": "<span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span>",
+      "imagetext": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-medium\" data-se=\"col\"><span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span></div><div class=\"col-6 col-12-medium\" data-se=\"col\"><h3>Title</h3><p>Write your text here.</p></div></div>",
+      "button": "<ul class=\"actions\"><li><a href=\"index.html\" class=\"button\">Button text</a></li></ul>",
+      "columns2": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-medium\" data-se=\"col\"><p>Left column</p></div><div class=\"col-6 col-12-medium\" data-se=\"col\"><p>Right column</p></div></div>",
+      "columns3": "<div class=\"row\" data-se=\"cols\"><div class=\"col-4 col-12-medium\" data-se=\"col\"><p>Column one</p></div><div class=\"col-4 col-12-medium\" data-se=\"col\"><p>Column two</p></div><div class=\"col-4 col-12-medium\" data-se=\"col\"><p>Column three</p></div></div>",
+      "spacer": "<div class=\"se-spacer\" style=\"height: 40px;\"></div>",
+      "divider": "<hr />",
+      "embed": "<div class=\"se-embed\"><p>Embed code: paste your HTML in the settings panel on the right.</p></div>",
+      "section": "<section data-se=\"section blocks\"><h2>New section</h2><p>Write your text here.</p></section>"
+    },
+    "newPage": {}
+  }
+}

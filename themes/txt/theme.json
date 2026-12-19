@@ -1,0 +1,87 @@
+{
+  "id": "txt",
+  "name": "TXT",
+  "by": "HTML5 UP",
+  "url": "https://html5up.net/txt",
+  "licence": "Creative Commons Attribution 3.0 (CC BY 3.0)",
+  "licenceUrl": "https://html5up.net/license",
+  "description": "A bold, minimal look: a big picture banner under the menu, then your text in plain boxes with condensed headings. Simple pages with a menu on top.",
+  "order": 5,
+  "pages": {
+    "index.html": {
+      "title": "{{SITE_NAME}}",
+      "description": "{{TAGLINE}}",
+      "main": "home-main.html",
+      "menuTitle": "Home",
+      "intro": true
+    },
+    "about.html": {
+      "title": "About | {{SITE_NAME}}",
+      "description": "About {{SITE_NAME}}",
+      "main": "about-main.html",
+      "menuTitle": "About"
+    }
+  },
+  "config": {
+    "menu": {
+      "activeClass": "current"
+    },
+    "credit": {
+      "url": "https://html5up.net",
+      "name": "HTML5 UP"
+    },
+    "site": {
+      "name": "{{SITE_NAME}}",
+      "copyright": "{{COPYRIGHT}}",
+      "credit": "Template by",
+      "background": "",
+      "social": {
+        "github": "https://github.com/"
+      }
+    },
+    "columns": {
+      "class": "col-{n} col-12-small",
+      "stack": "col-12-small"
+    },
+    "starters": {
+      "home": "index.html",
+      "page": "about.html"
+    },
+    "areas": {
+      "menu": "#nav",
+      "site": "#header, #footer",
+      "noDrop": "#nav, #header, #footer"
+    },
+    "view": {
+      "removeBodyClass": [
+        "is-preload"
+      ],
+      "inject": [
+        {
+          "into": "head",
+          "html": "<style>@media screen and (min-width: 737px) and (max-width: 980px) { #header { display: block !important; } #nav { display: block !important; } body { padding-top: 3.25em !important; } #banner { padding: 11em 0 !important; } }</style>"
+        }
+      ]
+    },
+    "shared": {
+      "header": "\n\t\t\t\t<div class=\"logo container\">\n\t\t\t\t\t<div>\n\t\t\t\t\t\t<h1><a href=\"index.html\" id=\"logo\">{{name}}</a></h1>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n",
+      "social": "\n\t\t\t\t\t\t\t\t<ul class=\"contact\" data-se-role=\"social\">\n{{items}}\t\t\t\t\t\t\t\t</ul>\n",
+      "socialItem": "\t\t\t\t\t\t\t\t\t<li><a class=\"icon {{icon}}\" href=\"{{url}}\"><span class=\"label\">{{label}}</span></a></li>\n",
+      "copyright": "\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul class=\"menu\">\n\t\t\t\t\t\t\t<li>&copy; {{copyright}}.</li><li>{{credit}} <a href=\"https://html5up.net\">HTML5 UP</a></li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t</div>\n"
+    },
+    "elements": {
+      "title": "<h2>New title</h2>",
+      "text": "<p>Write your text here.</p>",
+      "image": "<span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span>",
+      "imagetext": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-small\" data-se=\"col\"><span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span></div><div class=\"col-6 col-12-small\" data-se=\"col\"><h3>Title</h3><p>Write your text here.</p></div></div>",
+      "button": "<ul class=\"actions\"><li><a href=\"index.html\" class=\"button\">Button text</a></li></ul>",
+      "columns2": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-small\" data-se=\"col\"><p>Left column</p></div><div class=\"col-6 col-12-small\" data-se=\"col\"><p>Right column</p></div></div>",
+      "columns3": "<div class=\"row\" data-se=\"cols\"><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column one</p></div><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column two</p></div><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column three</p></div></div>",
+      "spacer": "<div class=\"se-spacer\" style=\"height: 40px;\"></div>",
+      "divider": "<hr />",
+      "embed": "<div class=\"se-embed\"><p>Embed code: paste your HTML in the settings panel on the right.</p></div>",
+      "section": "<article class=\"box page-content\" data-se=\"section blocks\"><header><h2>New section</h2></header><p>Write your text here.</p></article>"
+    },
+    "newPage": {}
+  }
+}

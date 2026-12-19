@@ -1,0 +1,87 @@
+{
+  "id": "prologue",
+  "name": "Prologue",
+  "by": "HTML5 UP",
+  "url": "https://html5up.net/prologue",
+  "licence": "Creative Commons Attribution 3.0 (CC BY 3.0)",
+  "licenceUrl": "https://html5up.net/license",
+  "description": "A dark sidebar on the left with your name, picture, menu and social icons; a big banner and light text sections on the right. Simple pages.",
+  "order": 8,
+  "pages": {
+    "index.html": {
+      "title": "{{SITE_NAME}}",
+      "description": "{{TAGLINE}}",
+      "main": "home-main.html",
+      "menuTitle": "Home",
+      "intro": true
+    },
+    "about.html": {
+      "title": "About | {{SITE_NAME}}",
+      "description": "About {{SITE_NAME}}",
+      "main": "about-main.html",
+      "menuTitle": "About"
+    }
+  },
+  "config": {
+    "menu": {
+      "activeClass": "active"
+    },
+    "credit": {
+      "url": "https://html5up.net",
+      "name": "HTML5 UP"
+    },
+    "site": {
+      "name": "{{SITE_NAME}}",
+      "copyright": "{{COPYRIGHT}}",
+      "credit": "Template by",
+      "background": "",
+      "social": {
+        "github": "https://github.com/"
+      }
+    },
+    "columns": {
+      "class": "col-{n} col-12-mobile",
+      "stack": "col-12-mobile"
+    },
+    "starters": {
+      "home": "index.html",
+      "page": "about.html"
+    },
+    "areas": {
+      "menu": "#nav",
+      "site": "#header, #footer",
+      "noDrop": "#nav, #header, #footer"
+    },
+    "view": {
+      "removeBodyClass": [
+        "is-preload"
+      ],
+      "inject": [
+        {
+          "into": "head",
+          "html": "<style>@media screen and (min-width: 737px) and (max-width: 960px) { #header { transform: none !important; width: 275px !important; } #logo { transform: none !important; } #main, #footer { margin-left: 275px !important; transform: none !important; } #headerToggle, #titleBar { display: none !important; } }</style>"
+        }
+      ]
+    },
+    "shared": {
+      "header": "\n\t\t\t\t<div id=\"logo\">\n\t\t\t\t\t<span class=\"image avatar48\"><img src=\"images/avatar.jpg\" alt=\"\" /></span>\n\t\t\t\t\t<h1 id=\"title\"><a href=\"index.html\" style=\"color: inherit; border: 0;\">{{name}}</a></h1>\n\t\t\t\t</div>\n",
+      "social": "\n\t\t\t\t<ul class=\"icons\" data-se-role=\"social\">\n{{items}}\t\t\t\t</ul>\n",
+      "socialItem": "\t\t\t\t\t<li><a href=\"{{url}}\" class=\"icon {{icon}}\"><span class=\"label\">{{label}}</span></a></li>\n",
+      "copyright": "\n\t\t\t<ul class=\"copyright\">\n\t\t\t\t<li>&copy; {{copyright}}.</li><li>{{credit}} <a href=\"https://html5up.net\">HTML5 UP</a></li>\n\t\t\t</ul>\n"
+    },
+    "elements": {
+      "title": "<h2>New title</h2>",
+      "text": "<p>Write your text here.</p>",
+      "image": "<span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span>",
+      "imagetext": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-mobile\" data-se=\"col\"><span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span></div><div class=\"col-6 col-12-mobile\" data-se=\"col\"><h3>Title</h3><p>Write your text here.</p></div></div>",
+      "button": "<ul class=\"actions\"><li><a href=\"index.html\" class=\"button\">Button text</a></li></ul>",
+      "columns2": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-mobile\" data-se=\"col\"><p>Left column</p></div><div class=\"col-6 col-12-mobile\" data-se=\"col\"><p>Right column</p></div></div>",
+      "columns3": "<div class=\"row\" data-se=\"cols\"><div class=\"col-4 col-12-mobile\" data-se=\"col\"><p>Column one</p></div><div class=\"col-4 col-12-mobile\" data-se=\"col\"><p>Column two</p></div><div class=\"col-4 col-12-mobile\" data-se=\"col\"><p>Column three</p></div></div>",
+      "spacer": "<div class=\"se-spacer\" style=\"height: 40px;\"></div>",
+      "divider": "<hr />",
+      "embed": "<div class=\"se-embed\"><p>Embed code: paste your HTML in the settings panel on the right.</p></div>",
+      "section": "<section class=\"two\" data-se=\"section\"><div class=\"container\" data-se=\"blocks\"><header><h2>New section</h2></header><p>Write your text here.</p></div></section>"
+    },
+    "newPage": {}
+  }
+}

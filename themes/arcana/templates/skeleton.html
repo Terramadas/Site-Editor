@@ -1,0 +1,74 @@
+<!DOCTYPE HTML>
+<!--
+	{{SITE_NAME}}
+	Template: Arcana by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>{{TITLE}}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="{{DESCRIPTION}}" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/site.css" />
+	</head>
+	<body class="is-preload">
+		<div id="page-wrapper">
+
+			<div id="header">
+<!-- se:shared header -->
+				<h1><a href="index.html" id="logo">{{SITE_NAME}}</a></h1>
+<!-- /se:shared header -->
+
+				<nav id="nav">
+					<ul data-se="menu">
+{{MENU}}
+					</ul>
+				</nav>
+			</div>
+
+			<div data-se="sections">
+{{MAIN}}
+			</div>
+
+			<div id="footer">
+<!-- se:shared footer -->
+				<div class="container">
+					<div class="row">
+						<section class="col-6 col-12-narrower" data-se="blocks" data-se-role="footer-about">
+							<h3>About this site</h3>
+							<p>A few words about this website and who is behind it. Click here to change them.</p>
+						</section>
+						<section class="col-6 col-12-narrower" data-se="blocks" data-se-role="footer-contact">
+							<h3>Get in touch</h3>
+							<p>Write how people can reach you.</p>
+						</section>
+					</div>
+				</div>
+<!-- /se:shared footer -->
+<!-- se:shared social -->
+				<ul class="icons" data-se-role="social">
+					<li><a href="https://github.com/" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+				</ul>
+<!-- /se:shared social -->
+<!-- se:shared copyright -->
+				<div class="copyright">
+					<ul class="menu">
+						<li>&copy; {{COPYRIGHT}}.</li><li>Template by <a href="https://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+<!-- /se:shared copyright -->
+			</div>
+
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.dropotron.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

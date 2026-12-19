@@ -624,6 +624,11 @@ function addElement(type) {
     container = doc.querySelector(P.sectionsRoot);
     const sec = selected && (isSection(selected) ? selected : selected.closest(P.section));
     if (sec && sec.parentElement === container) before = sec.nextElementSibling;
+    else if (container) {
+      // nothing selected: after the last ordinary section, so a fixed ending (footer or copyright) stays last
+      const ord = realKids(container).filter(s => isSection(s) && !isHeaderSection(s));
+      if (ord.length) before = ord[ord.length - 1].nextElementSibling;
+    }
   } else if (selected && isSection(selected)) {
     container = P.sectionBlocks(selected);
   } else if (selected && (isColumn(selected) || selected.matches('.se-box'))) {

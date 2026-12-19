@@ -43,6 +43,8 @@ function themePageBody(d, mainHtml) {
     const t = d.createElement('template'); t.innerHTML = '\n' + mainHtml.replace(/\s+$/, '') + '\n';
     root.appendChild(t.content);
   }
+  // a big intro outside the content area (such as a banner under the menu) belongs to the home page only
+  d.querySelectorAll('[data-se-role~="intro"]').forEach(n => { if (!root || !root.contains(n)) n.remove(); });
   const np = CFG.newPage || {};
   (np.remove || []).forEach(sel => d.querySelectorAll(sel).forEach(n => n.remove()));
   (np.removeClass || []).forEach(([sel, cls]) => d.querySelectorAll(sel).forEach(n => { n.classList.remove(cls); if (!n.getAttribute('class')) n.removeAttribute('class'); }));
@@ -97,7 +99,8 @@ function themeColumns(el, root) {
   const row = el.matches(P.cols) ? el : el.querySelector(P.cols);
   const cols = [...row.children].filter(isColumn);
   const spanOf = c => +((/(?:^|\s)col-(\d+)(?:\s|$)/.exec(c.className) || [])[1] || Math.round(12 / cols.length));
-  const stack = cols.every(c => /(?:^|\s)col-12-small(?:\s|$)/.test(c.className));
+  const STK = (CFG.columns && CFG.columns.stack) || 'col-12-small';   // the class that stacks columns on phones (differs per template)
+  const stack = cols.every(c => c.classList.contains(STK));
   const spans = cols.map(spanOf);
   const widths = cols.length === 2 ? (spans[0] > spans[1] ? 'left' : spans[0] < spans[1] ? 'right' : 'equal') : 'equal';
   root.innerHTML = field('Number of columns', choice('n', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], String(cols.length))) +
@@ -106,7 +109,7 @@ function themeColumns(el, root) {
   const setClasses = (list, sp, st) => list.forEach((c, i) => {
     c.className = c.className.replace(/(?:^|\s)col-\d+(?:-[a-z]+)?(?=\s|$)/g, '').trim();
     c.classList.add('col-' + sp[i]);
-    if (st) c.classList.add('col-12-small');
+    if (st) c.classList.add(STK);
   });
   onChoice(root, 'n', v => mutate(() => {
     const n = +v;
@@ -579,6 +582,16 @@ function rebuildPage(oldHtml, starterHtml, NC, isHome) {
         } else nRoot.append('\n', newSection(extras));
       }
       nRoot.append('\n', ns);
+    } else if (oList && !listTpl) {
+      // the new template has no project cards: keep the projects as a heading, text and link each
+      const blocks = sectionBlocks(sec).filter(b => !oList.contains(b) && !b.contains(oList)).map(b => b.cloneNode(true));
+      for (const c of [...oList.querySelectorAll('[data-se-type="project"]')].map(cardData)) {
+        const wrap = nd.createElement('div');
+        wrap.innerHTML = '<h3>' + (c.page ? '<a href="' + esc(c.page) + '">' + esc(c.title) + '</a>' : esc(c.title)) + '</h3>' + (c.text ? '<p>' + esc(c.text) + '</p>' : '');
+        blocks.push(...wrap.children);
+        projects++;
+      }
+      nRoot.append('\n', newSection(blocks));
     } else {
       nRoot.append('\n', newSection(sectionBlocks(sec)));
     }

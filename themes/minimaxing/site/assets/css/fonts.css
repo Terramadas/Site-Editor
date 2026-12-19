@@ -1,0 +1,10 @@
+/* The template's fonts, kept in the site (nothing is loaded from Google).
+   Licences: see ../fonts/README.txt */
+
+@font-face {
+	font-family: "Ubuntu Condensed";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ubuntu-condensed-latin-400-normal.woff2") format("woff2");
+}

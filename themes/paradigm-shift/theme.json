@@ -1,0 +1,81 @@
+{
+  "id": "paradigm-shift",
+  "name": "Paradigm Shift",
+  "by": "HTML5 UP",
+  "url": "https://html5up.net/paradigm-shift",
+  "licence": "Creative Commons Attribution 3.0 (CC BY 3.0)",
+  "licenceUrl": "https://html5up.net/license",
+  "description": "A story that scrolls: a full-screen picture, then large headings and text, finishing with social icons. A slim dark menu bar on top.",
+  "order": 9,
+  "pages": {
+    "index.html": {
+      "title": "{{SITE_NAME}}",
+      "description": "{{TAGLINE}}",
+      "main": "home-main.html",
+      "menuTitle": "Home",
+      "intro": true
+    },
+    "about.html": {
+      "title": "About | {{SITE_NAME}}",
+      "description": "About {{SITE_NAME}}",
+      "main": "about-main.html",
+      "menuTitle": "About"
+    }
+  },
+  "config": {
+    "menu": {
+      "activeClass": "active"
+    },
+    "credit": {
+      "url": "https://html5up.net",
+      "name": "HTML5 UP"
+    },
+    "site": {
+      "name": "{{SITE_NAME}}",
+      "copyright": "{{COPYRIGHT}}",
+      "credit": "Template by",
+      "background": "",
+      "social": {
+        "github": "https://github.com/"
+      }
+    },
+    "columns": {
+      "class": "col-{n} col-12-small",
+      "stack": "col-12-small"
+    },
+    "starters": {
+      "home": "index.html",
+      "page": "about.html"
+    },
+    "areas": {
+      "menu": "#menubar",
+      "site": "#menubar, .copyright",
+      "noDrop": "#menubar"
+    },
+    "view": {
+      "removeBodyClass": [
+        "is-preload"
+      ]
+    },
+    "shared": {
+      "header": "\n\t\t\t<a href=\"index.html\" class=\"site-name\">{{name}}</a>\n",
+      "social": "\n\t\t\t\t\t<ul class=\"icons\" data-se-role=\"social\">\n{{items}}\t\t\t\t\t</ul>\n",
+      "socialItem": "\t\t\t\t\t\t<li><a href=\"{{url}}\" class=\"icon {{icon}}\"><span class=\"label\">{{label}}</span></a></li>\n",
+      "copyright": "\n\t\t\t<div class=\"copyright\">&copy; {{copyright}}. {{credit}} <a href=\"https://html5up.net\">HTML5 UP</a>.</div>\n"
+    },
+    "elements": {
+      "title": "<h2>New title</h2>",
+      "text": "<p>Write your text here.</p>",
+      "image": "<span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span>",
+      "imagetext": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-small\" data-se=\"col\"><span class=\"image fit\"><img src=\"{{placeholder}}\" alt=\"\" /></span></div><div class=\"col-6 col-12-small\" data-se=\"col\"><h3>Title</h3><p>Write your text here.</p></div></div>",
+      "button": "<ul class=\"actions\"><li><a href=\"index.html\" class=\"button\">Button text</a></li></ul>",
+      "columns2": "<div class=\"row\" data-se=\"cols\"><div class=\"col-6 col-12-small\" data-se=\"col\"><p>Left column</p></div><div class=\"col-6 col-12-small\" data-se=\"col\"><p>Right column</p></div></div>",
+      "columns3": "<div class=\"row\" data-se=\"cols\"><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column one</p></div><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column two</p></div><div class=\"col-4 col-12-small\" data-se=\"col\"><p>Column three</p></div></div>",
+      "spacer": "<div class=\"se-spacer\" style=\"height: 40px;\"></div>",
+      "divider": "<hr />",
+      "embed": "<div class=\"se-embed\"><p>Embed code: paste your HTML in the settings panel on the right.</p></div>",
+      "section": "<section data-se=\"section\"><header><h2>New section</h2></header><div class=\"content\" data-se=\"blocks\"><p>Write your text here.</p></div></section>"
+    },
+    "newPage": {}
+  }
+}

@@ -84,9 +84,10 @@ A template site works like any other site in the editor, plus:
   The old pages are kept in `editor-backups/` (in the editor: Download site first to keep a copy).
 
 ### Templates
-Three templates by [HTML5 UP](https://html5up.net), in `themes/`:
+Nine templates by [HTML5 UP](https://html5up.net), in `themes/`:
 **Massively** (big title over a photo, project cards), **Phantom** (light, projects as picture
-tiles with the date of the latest post, slide-in menu) and **Editorial** (blog layout with a sidebar). They are licensed
+tiles with the date of the latest post, slide-in menu) and **Editorial** (blog layout with a sidebar). Six more make simple pages (Home, About, a text page; no project cards or blog posts):
+**Arcana**, **TXT**, **ZeroFour**, **Minimaxing**, **Prologue** (dark sidebar) and **Paradigm Shift** (scrolling story with a menu bar added on top). They are licensed
 [CC BY 3.0](https://html5up.net/license): free to use and change, as long as the credit link to
 HTML5 UP stays. The editor always keeps it at the bottom of the page ("Template by HTML5 UP";
 the words can be changed in Site settings, the link can't). Its fonts are reduced to the
@@ -126,6 +127,7 @@ Python's standard library. See the notes at the top of each file.
 The version shows next to "Site editor" (top bar and start screen). It lives in `docs/version.js`
 and is bumped with every change to the editor; add a line here too.
 
+* **1.12** (19 Dec 2026): six more templates for New website: Arcana, TXT, ZeroFour, Minimaxing, Prologue, Paradigm Shift (simple pages). Templates may now have no project cards (the build tool and Change template cope: cards turn into a heading and text). New sections go before a fixed ending such as a footer. Fonts stay local (Raleway, Ubuntu Condensed and Open Sans Condensed added).
 * **1.11** (19 Dec 2026): **Colour box** element (palette, and **Put in a box** on any element or **Put the content in a box** on a section): a coloured panel behind other elements, like Weebly's coloured boxes. Colour, opacity, solid or fading to clear (top, bottom, left or right), padding and rounded corners. Drag elements into it; **Take the contents out of the box** undoes it.
 * **1.10** (21 Nov 2026): Download no longer fails with "The object can not be found here" after the files on disk changed (for example after putting a downloaded zip into the folder): the editor reads the site from its saved copy, keeps saved changes as plain bytes, and names any file it cannot read.
 * **1.8** (21 Nov 2026): Phantom sites: saving a project page also puts its main picture (the one under the title) on the project's card on the overview.
