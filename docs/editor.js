@@ -8,7 +8,7 @@ const frame = $('#frame'), wrap = $('#frameWrap');
    (themes/) mark their parts with data-se="…" and describe themselves in assets/site-editor.json. */
 const WEEBLY = {
   theme: false,
-  containers: '.wsite-section-elements, td.wsite-multicol-col',
+  containers: '.wsite-section-elements, td.wsite-multicol-col, .se-box',
   section: '.wsite-section-wrap',
   sectionsRoot: '#wsite-content',
   column: 'td.wsite-multicol-col',
@@ -28,7 +28,7 @@ function themeProfile(cfg) {
   const join = (...x) => x.filter(Boolean).join(', ');
   return {
     theme: true,
-    containers: '[data-se~="blocks"], [data-se~="col"]',
+    containers: '[data-se~="blocks"], [data-se~="col"], .se-box',
     section: '[data-se~="section"]',
     sectionsRoot: '[data-se~="sections"]',
     column: '[data-se~="col"]',
@@ -354,7 +354,7 @@ function typeOf(b) {
 const LABELS = {
   section: 'Section', column: 'Column', spacer: 'Spacer', title: 'Title', text: 'Text', columns: 'Columns',
   form: 'Form', embed: 'Embed code', button: 'Button', divider: 'Divider', imagetext: 'Image + text',
-  image: 'Image', box: 'Box', element: 'Element', project: 'Project card',
+  image: 'Image', box: 'Box', colorbox: 'Colour box', element: 'Element', project: 'Project card',
 };
 
 function parentSelectable(e) {
@@ -362,6 +362,7 @@ function parentSelectable(e) {
   if (isColumn(e)) return blockOf(e.closest(P.cols));
   const c = e.parentElement;
   if (isColumn(c)) return c;
+  if (c && c.matches && c.matches('.se-box')) return c;
   return c ? c.closest(P.section) : null;
 }
 function chainOf(e) { const out = []; for (let x = e; x; x = parentSelectable(x)) out.unshift(x); return out; }
@@ -625,7 +626,7 @@ function addElement(type) {
     if (sec && sec.parentElement === container) before = sec.nextElementSibling;
   } else if (selected && isSection(selected)) {
     container = P.sectionBlocks(selected);
-  } else if (selected && isColumn(selected)) {
+  } else if (selected && (isColumn(selected) || selected.matches('.se-box'))) {
     container = selected;
   } else if (selected && selected.parentElement && isContainer(selected.parentElement)) {
     container = selected.parentElement; before = selected.nextElementSibling;
@@ -661,6 +662,7 @@ const T = {
   text: () => '<div class="paragraph">Write your text here.</div>',
   image: () => `<div><div class="wsite-image wsite-image-border-none " style="padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center"><a><img src="${PLACEHOLDER_IMG}" alt="Picture" style="width:auto;max-width:100%"></a><div style="display:block;font-size:90%"></div></div></div>`,
   button: () => '<div style="text-align:center;"><div style="height: 10px; overflow: hidden;"></div><a class="wsite-button wsite-button-large wsite-button-highlight" href="index.html"><span class="wsite-button-inner">Button text</span></a><div style="height: 10px; overflow: hidden;"></div></div>',
+  colorbox: () => `<div class="se-box" data-se-type="colorbox" data-se-color="#f4f7f8" data-se-alpha="50" data-se-fill="solid" data-se-edge="top" style="background: rgba(244,247,248,0.50); padding: 20px; border-radius: 20px; box-sizing: border-box; display: flow-root;">${P.theme ? '<p>Write your text here.</p>' : '<div class="paragraph">Write your text here.</div>'}</div>`,
   spacer: () => '<div class="wsite-spacer" style="height:50px;"></div>',
   divider: () => '<div><div style="height: 20px; overflow: hidden; width: 100%;"></div><hr class="styled-hr" style="width:100%;"><div style="height: 20px; overflow: hidden; width: 100%;"></div></div>',
   columns2: () => colsHtml(['<div class="paragraph">Left column</div>', '<div class="paragraph">Right column</div>']),
@@ -675,7 +677,7 @@ function themeElement(type) {
 }
 function createBlock(type) {
   const t = doc.createElement('template');
-  t.innerHTML = (P.theme ? themeElement(type) : T[type]()).trim();
+  t.innerHTML = (P.theme && type !== 'colorbox' ? themeElement(type) : T[type]()).trim();
   return t.content.firstElementChild;
 }
 
@@ -910,6 +912,7 @@ const SUBS = {
   text: 'Click the text on the page to type. Select words to make them bold, coloured, linked…',
   imagetext: 'Click the text to type; double-click the picture to replace it.',
   box: 'Click its text on the page to edit it.',
+  colorbox: 'A coloured panel behind other elements. Drag elements into it.',
   columns: 'Elements side by side. Drag elements into a column.',
   column: 'One column. Drag elements into it.',
   embed: 'Your own HTML, such as a sign-up form or video.',
@@ -967,6 +970,7 @@ const INSPECTORS = {
         `<div class="actions">
           <button data-k="up">↑ Move up</button><button data-k="down">↓ Move down</button>
           <button data-k="dup">Duplicate</button><button data-k="add">+ Section below</button>
+          <button data-k="boxall" title="Wraps everything in this section in one coloured panel, such as text on top of a photo">Put the content in a box</button>
           <button data-k="del" class="danger">Delete section</button></div>`);
     const q = k => root.querySelector(`[data-k=${k}]`);
     if (q('bgedit')) q('bgedit').onclick = () => openImageEditor({ kind: 'bg', el: inner, section: el });
@@ -992,12 +996,34 @@ const INSPECTORS = {
       q('up').onclick = () => moveBlock(el, -1); q('down').onclick = () => moveBlock(el, 1);
       q('dup').onclick = () => duplicateBlock(el); q('del').onclick = () => removeBlock(el);
       q('add').onclick = () => { selected = el; addElement('section'); };
+      q('boxall').onclick = () => boxSectionContent(el);
     }
   },
 
   title(el, root) { textInspector(el, root); },
   text(el, root) { textInspector(el, root); },
   box(el, root) { root.innerHTML = '<div class="actions"><button data-k="edit">Edit text</button></div>'; root.querySelector('[data-k=edit]').onclick = () => { const t = el.querySelector(P.text); if (t) startEdit(t); }; },
+  colorbox(el, root) {
+    const st = boxState(el);
+    root.innerHTML =
+      field('Fill', choice('fill', [['solid', 'Solid'], ['fade', 'Fades to clear']], st.fill)) +
+      field('Colour', `<div class="row"><input type="color" data-k="c" value="${st.color}"></div>`) +
+      field('Opacity', `<div class="row"><input type="range" min="0" max="100" step="1" data-k="a" value="${st.alpha}"><span data-k="av">${st.alpha}%</span></div>`) +
+      `<div data-k="edgerow" ${st.fill === 'fade' ? '' : 'hidden'}>` + field('Clear at', choice('edge', [['top', 'Top'], ['bottom', 'Bottom'], ['left', 'Left'], ['right', 'Right']], st.edge)) + '</div>' +
+      field('Padding', `<div class="row"><input type="range" min="0" max="80" step="1" data-k="pad" value="${st.pad}"><span data-k="padv">${st.pad}px</span></div>`) +
+      field('Rounded corners', `<div class="row"><input type="range" min="0" max="60" step="1" data-k="rad" value="${st.radius}"><span data-k="radv">${st.radius}px</span></div>`) +
+      `<div class="actions"><button data-k="unbox">Take the contents out of the box</button></div>
+       <p class="hint">Drag elements into the box, or select an element and choose “Put in a box”.</p>`;
+    const q = k => root.querySelector(`[data-k=${k}]`);
+    const upd = live(() => { applyBox(el, st); });
+    q('c').oninput = () => { st.color = q('c').value; upd(); };
+    q('a').oninput = () => { st.alpha = +q('a').value; q('av').textContent = st.alpha + '%'; upd(); };
+    q('pad').oninput = () => { st.pad = +q('pad').value; q('padv').textContent = st.pad + 'px'; upd(); };
+    q('rad').oninput = () => { st.radius = +q('rad').value; q('radv').textContent = st.radius + 'px'; upd(); };
+    onChoice(root, 'fill', v => { st.fill = v; q('edgerow').hidden = v !== 'fade'; upd(); });
+    onChoice(root, 'edge', v => { st.edge = v; upd(); });
+    q('unbox').onclick = () => unBox(el);
+  },
   imagetext(el, root) { INSPECTORS.image(el, root); },
 
   image(el, root) {
@@ -1185,6 +1211,51 @@ function setEqualHeight(el, on, tds) {
   });
 }
 
+/* ---------------- Colour box: a coloured panel behind other elements ----------------
+   A <div class="se-box"> with inline styles (so it works on Weebly and template sites, offline). Its settings
+   are also kept in data-se-* attributes so the panel can show them again. "Fades to clear" fades the same colour
+   to opacity 0 (not the word "transparent", which looks grey in Safari). */
+function boxState(el) {
+  const num = (v, d) => { const n = parseInt(v, 10); return isNaN(n) ? d : n; };
+  const d = el.dataset;
+  return {
+    color: /^#[0-9a-f]{6}$/i.test(d.seColor || '') ? d.seColor : '#f4f7f8',
+    alpha: num(d.seAlpha, 50), fill: d.seFill === 'fade' ? 'fade' : 'solid',
+    edge: ['top', 'bottom', 'left', 'right'].includes(d.seEdge) ? d.seEdge : 'top',
+    pad: num(el.style.paddingTop, 20), radius: num(el.style.borderTopLeftRadius, 20),
+  };
+}
+function boxCss(st) {
+  const n = parseInt(st.color.slice(1), 16), rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+  const a = (st.alpha / 100).toFixed(2);
+  if (st.fill === 'fade') {
+    const dir = { top: 'to bottom', bottom: 'to top', left: 'to right', right: 'to left' }[st.edge];
+    return `linear-gradient(${dir}, rgba(${rgb},0), rgba(${rgb},${a}))`;
+  }
+  return `rgba(${rgb},${a})`;
+}
+function applyBox(el, st) {
+  el.dataset.seColor = st.color; el.dataset.seAlpha = st.alpha; el.dataset.seFill = st.fill; el.dataset.seEdge = st.edge;
+  el.style.background = boxCss(st);
+  el.style.padding = st.pad + 'px';
+  el.style.borderRadius = st.radius + 'px';
+}
+function newBox() { const b = createBlock('colorbox'); b.innerHTML = ''; return b; }
+function putInBox(el) {
+  mutate(() => { const b = newBox(); el.before(b); b.appendChild(el); selected = b; });
+}
+function boxSectionContent(sec) {
+  const c = P.sectionBlocks(sec); if (!c) return;
+  const kids = realKids(c), spacer = k => k.matches('.wsite-spacer, .se-spacer');
+  while (kids.length && spacer(kids[0])) kids.shift();
+  while (kids.length && spacer(kids[kids.length - 1])) kids.pop();
+  if (!kids.length) { status('This section has nothing to put in a box.'); return; }
+  mutate(() => { const b = newBox(); kids[0].before(b); kids.forEach(k => b.appendChild(k)); selected = b; });
+}
+function unBox(el) {
+  mutate(() => { const first = realKids(el)[0]; el.replaceWith(...el.childNodes); selected = first || null; });
+}
+
 function textInspector(el, root) {
   root.innerHTML = field('Align', choice('align', [...ALIGN, ['justify', 'Justify']], (el.style.textAlign || 'left'))) +
     (el.matches('h1,h2,h3,h4,h5,h6,.paragraph') || (P.theme && el.matches('p')) ? field('Type', choice('kind', [['title', 'Title'], ['text', 'Text']], el.matches('.paragraph, p') ? 'text' : 'title')) : '') +
@@ -1202,7 +1273,8 @@ function textInspector(el, root) {
 function appendBlockActions(el, root) {
   const div = document.createElement('div');
   div.className = 'actions';
-  div.innerHTML = '<button data-k="up">↑ Up</button><button data-k="down">↓ Down</button><button data-k="dup">Duplicate</button><button data-k="del" class="danger">Delete</button>';
+  div.innerHTML = '<button data-k="up">↑ Up</button><button data-k="down">↓ Down</button><button data-k="dup">Duplicate</button><button data-k="box">Put in a box</button><button data-k="del" class="danger">Delete</button>';
+  div.querySelector('[data-k=box]').onclick = () => putInBox(el);
   div.querySelector('[data-k=up]').onclick = () => moveBlock(el, -1);
   div.querySelector('[data-k=down]').onclick = () => moveBlock(el, 1);
   div.querySelector('[data-k=dup]').onclick = () => duplicateBlock(el);
